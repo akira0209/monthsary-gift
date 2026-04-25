@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You Princess 💖</title>
+
+<style>
+body{
+  font-family: 'Segoe UI', sans-serif;
+  background: url('bg.jpg') no-repeat center center/cover;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  margin:0;
+  overflow:hidden;
+}
+
+/* dreamy overlay */
+body::before{
+  content:'';
+  position:absolute;
+  width:100%;
+  height:100%;
+  background: rgba(255,192,203,0.3);
+  z-index:1;
+}
+
+.container{
+  background: rgba(255,255,255,0.9);
+  padding:20px;
+  border-radius:20px;
+  width:360px;
+  text-align:center;
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+  animation:fadeIn 1s ease;
+  z-index:2;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+h2,h3{color:#ff4d88;}
+
+input{
+  padding:10px;
+  margin:10px 0;
+  width:90%;
+  border-radius:12px;
+  border:1px solid #ccc;
+}
+
+button{
+  padding:10px 15px;
+  border:none;
+  border-radius:12px;
+  background:#ff4d88;
+  color:white;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.hidden{display:none;}
+
+.mail{
+  background:#fff0f5;
+  padding:15px;
+  border-radius:15px;
+  cursor:pointer;
+  margin-top:10px;
+  transition:0.3s;
+}
+.mail:hover{transform:scale(1.05);}
+
+/* envelope */
+.envelope{
+  width:220px;
+  height:130px;
+  background:#ff4d88;
+  margin:20px auto;
+  position:relative;
+  border-radius:8px;
+  animation:pop 0.6s ease;
+}
+@keyframes pop{
+  0%{transform:scale(0);}
+  100%{transform:scale(1);}
+}
+.envelope:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:0;
+  height:0;
+  border-left:110px solid transparent;
+  border-right:110px solid transparent;
+  border-top:65px solid #ff85a2;
+}
+
+/* letter */
+.letter{
+  background:#fff0f5;
+  padding:15px;
+  border-radius:15px;
+  margin-top:10px;
+  text-align:left;
+  max-height:220px;
+  overflow:auto;
+  animation:fadeIn 1s ease;
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  color:#ff4d88;
+  animation:floatUp 6s linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* sparkles */
+.sparkle{
+  position:absolute;
+  color:white;
+  animation:twinkle 3s infinite;
+}
+@keyframes twinkle{
+  0%,100%{opacity:0;}
+  50%{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="login">
+  <h2>Hello my whifey!!^^ 👑</h2>
+  <input type="text" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Enter 💖</button>
+  <p id="error" style="color:red;"></p>
+</div>
+
+<div class="container hidden" id="inbox">
+  <h2> Inbox 💌</h2>
+  <div class="mail" onclick="openLetter()">💖 A letter for my princess</div>
+</div>
+
+<div class="container hidden" id="letterPage">
+  <h3>Open Me 👑</h3>
+  <div class="envelope"></div>
+  <button onclick="showLetter()">Open Letter 💕</button>
+
+  <div class="letter hidden" id="letterText">
+    Happy 1st monthsary, baby ❤️<br><br>
+    Thank you for choosing me, kahit minsan nagkakamali ako. Thank you kasi you still stay, you still understand, and you still love me the way you do. Hindi ko man lagi napapakita perfectly, pero sobrang grateful ako na nakilala kita.<br><br>
+    Ang saya ko kasi ikaw yung napunta sa’kin. Thank you sa lahat ng pinapafeel mo yung love, comfort, and kahit yung simpleng presence mo, sobrang big deal na sa’kin.<br><br>
+    This is just our first monthsary, pero ang dami ko nang na-appreciate sa’yo. I promise I’ll keep trying to be better for you, for us.<br><br>
+    I love you so much 🤍
+  </div>
+
+  <button onclick="backInbox()">Back</button>
+</div>
+
+<script>
+const correctEmail="Mary Joy Ibarrientos";
+const correctPass="032526";
+
+function login(){
+  let email=document.getElementById("email").value;
+  let pass=document.getElementById("password").value;
+
+  if(email===correctEmail && pass===correctPass){
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("inbox").classList.remove("hidden");
+    startEffects();
+  }else{
+    document.getElementById("error").innerText="Wrong login 😢";
+  }
+}
+
+function openLetter(){
+  document.getElementById("inbox").classList.add("hidden");
+  document.getElementById("letterPage").classList.remove("hidden");
+}
+
+function showLetter(){
+  document.getElementById("letterText").classList.remove("hidden");
+}
+
+function backInbox(){
+  document.getElementById("letterPage").classList.add("hidden");
+  document.getElementById("inbox").classList.remove("hidden");
+}
+
+function startEffects(){
+  setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerText="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+10)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  },300);
+
+  setInterval(()=>{
+    let s=document.createElement("div");
+    s.className="sparkle";
+    s.innerText="✨";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),3000);
+  },500);
+}
+</script>
+
+</body>
+</html>
